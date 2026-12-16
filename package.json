@@ -8,11 +8,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Alicia111/Spotify-for-Vscode.git"
+    "url": "https://github.com/Alicia111/Sidebar-Player-for-Spotify.git"
   },
-  "homepage": "https://github.com/Alicia111/Spotify-for-Vscode#readme",
+  "homepage": "https://github.com/Alicia111/Sidebar-Player-for-Spotify#readme",
   "bugs": {
-    "url": "https://github.com/Alicia111/Spotify-for-Vscode/issues"
+    "url": "https://github.com/Alicia111/Sidebar-Player-for-Spotify/issues"
   },
   "private": true,
   "engines": {
