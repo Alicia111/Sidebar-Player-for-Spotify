@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import type { TokenProvider } from '../api/spotifyClient.ts';
+import { isValidClientId, promptForClientId } from '../onboarding.ts';
 import { buildRedirectUri, listenForAuthCode } from './loopbackServer.ts';
 import { buildAuthorizeUrl, exchangeAuthorizationCode, refreshAccessToken, TokenRequestError } from './oauth.ts';
 import { createCodeChallenge, createCodeVerifier, createState } from './pkce.ts';
@@ -11,8 +12,6 @@ const LOGIN_TIMEOUT_MS = 2 * 60 * 1000;
 const TOKEN_EXPIRY_MARGIN_MS = 60 * 1000;
 // Must match the `spotifySidebar.redirectPort` default in package.json.
 const DEFAULT_REDIRECT_PORT = 8888;
-const CLIENT_ID_PATTERN = /^[0-9a-f]{32}$/i;
-const DASHBOARD_URL = 'https://developer.spotify.com/dashboard';
 
 /** Persisted together because a refresh token only works with the client ID that issued it. */
 interface StoredSession {
@@ -155,19 +154,11 @@ export class AuthManager implements TokenProvider, vscode.Disposable {
   private async resolveClientId(): Promise<string | undefined> {
     const config = vscode.workspace.getConfiguration('spotifySidebar');
     const configured = config.get<string>('clientId', '').trim();
-    if (CLIENT_ID_PATTERN.test(configured)) return configured;
+    if (isValidClientId(configured)) return configured;
 
-    const port = config.get<number>('redirectPort', DEFAULT_REDIRECT_PORT);
-    const entered = await vscode.window.showInputBox({
-      title: 'Spotify Client ID',
-      prompt: `Create an app at ${DASHBOARD_URL} with Redirect URI ${buildRedirectUri(port)} and "Web API" enabled, then paste its Client ID.`,
-      placeHolder: '32 hex characters',
-      ignoreFocusOut: true,
-      validateInput: (value) => (CLIENT_ID_PATTERN.test(value.trim()) ? undefined : 'A Client ID is 32 hexadecimal characters'),
-    });
-    if (!entered) return undefined;
+    const clientId = await promptForClientId();
+    if (!clientId) return undefined;
 
-    const clientId = entered.trim();
     await config.update('clientId', clientId, vscode.ConfigurationTarget.Global);
     return clientId;
   }

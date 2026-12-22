@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import type { SpotifyActions } from './actions.ts';
+import { copyRedirectUri, openDeveloperDashboard, openGettingStarted } from './onboarding.ts';
 import type { DeviceTreeNode, DeviceTreeProvider } from './views/deviceTree.ts';
 import type { LyricsPanelController } from './views/lyricsPanel.ts';
 import type { NowPlayingViewProvider } from './views/nowPlayingView.ts';
@@ -22,6 +23,9 @@ export function registerCommands({ actions, nowPlaying, playlists, devices, lyri
   const handlers: Record<string, (...args: never[]) => unknown> = {
     'spotifySidebar.login': () => actions.login(),
     'spotifySidebar.logout': () => actions.logout(),
+    'spotifySidebar.openGettingStarted': () => openGettingStarted(),
+    'spotifySidebar.openDeveloperDashboard': () => openDeveloperDashboard(),
+    'spotifySidebar.copyRedirectUri': () => copyRedirectUri(),
     'spotifySidebar.playPause': () => actions.playPause(),
     'spotifySidebar.next': () => actions.next(),
     'spotifySidebar.previous': () => actions.previous(),
