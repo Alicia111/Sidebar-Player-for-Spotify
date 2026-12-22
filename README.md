@@ -13,14 +13,9 @@ Control Spotify without leaving the editor:
 - **Listen on Spotify** links on the playing track, search results, artists and albums open the item in Spotify
 - **Lyrics** panel beside the editor, from [LRCLIB](https://lrclib.net). Time-synced lyrics highlight the current line and follow playback, and clicking a line seeks to it.
 
-<!--
-Screenshots: record these on your own machine, save them under media/screenshots/, then remove this comment's markers.
-The Marketplace shows README images from GitHub, so they stay out of the packaged extension (see .vscodeignore).
-
 ![Now Playing in the sidebar](media/screenshots/now-playing.png)
 ![Searching and queueing a song](media/screenshots/search.gif)
 ![Synced lyrics beside the editor](media/screenshots/lyrics.gif)
--->
 
 > **Audio does not play inside VS Code.** VS Code webviews lack the DRM module Spotify requires, so this extension is a remote control for a Spotify app you already have open (desktop, web player at open.spotify.com, phone, speaker…).
 >
