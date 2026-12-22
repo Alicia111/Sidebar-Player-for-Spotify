@@ -11,10 +11,13 @@ const search = new SearchPanel();
 const player = new PlayerPanel({ onOpenArtist: (artist) => search.showArtist(artist) });
 const loginButton = h('button', { className: 'primary-button', text: 'Log in to Spotify', attributes: { type: 'button' } });
 loginButton.addEventListener('click', () => send({ type: 'command', command: 'login' }));
+const guideButton = h('button', { className: 'link-button', text: 'First time? Open the setup guide', attributes: { type: 'button' } });
+guideButton.addEventListener('click', () => send({ type: 'command', command: 'openGettingStarted' }));
 const loginPanel = h('section', { className: 'login' }, [
   h('p', { text: 'Control Spotify from VS Code: playback, search, playlists and likes.' }),
   loginButton,
-  h('p', { className: 'hint', text: 'You need a Spotify Premium account and a Client ID from the Spotify Developer Dashboard.' }),
+  h('p', { className: 'hint', text: 'You need a Spotify Premium account and a free Client ID from the Spotify Developer Dashboard (about two minutes).' }),
+  guideButton,
 ]);
 app.append(loginPanel, player.element, search.element);
 

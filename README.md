@@ -13,6 +13,15 @@ Control Spotify without leaving the editor:
 - **Listen on Spotify** links on the playing track, search results, artists and albums open the item in Spotify
 - **Lyrics** panel beside the editor, from [LRCLIB](https://lrclib.net). Time-synced lyrics highlight the current line and follow playback, and clicking a line seeks to it.
 
+<!--
+Screenshots: record these on your own machine, save them under media/screenshots/, then remove this comment's markers.
+The Marketplace shows README images from GitHub, so they stay out of the packaged extension (see .vscodeignore).
+
+![Now Playing in the sidebar](media/screenshots/now-playing.png)
+![Searching and queueing a song](media/screenshots/search.gif)
+![Synced lyrics beside the editor](media/screenshots/lyrics.gif)
+-->
+
 > **Audio does not play inside VS Code.** VS Code webviews lack the DRM module Spotify requires, so this extension is a remote control for a Spotify app you already have open (desktop, web player at open.spotify.com, phone, speaker…).
 >
 > If nothing is online when you press play, the extension picks a device for you: the active one, else the one you used last, else the only one available. With no device at all it finds and starts the Spotify desktop app (or runs `spotifySidebar.desktopCommand` if you set one) and plays there once it is ready.
@@ -28,8 +37,10 @@ Control Spotify without leaving the editor:
 
 ## Getting started
 
+First time? Run **Spotify: Open Setup Guide** (or click **Open the setup guide** in the sidebar) for a step-by-step walkthrough.
+
 1. Open the Spotify icon in the Activity Bar and click **Log in to Spotify**.
-2. Paste your Client ID when asked. It is saved to the `spotifySidebar.clientId` setting.
+2. Paste your Client ID when asked. The buttons at the top of that box open the Developer Dashboard and copy the Redirect URI for you. The Client ID is saved to the `spotifySidebar.clientId` setting.
 3. Approve access in the browser tab that opens, then return to VS Code.
 
 Login uses OAuth Authorization Code with PKCE, so there is no client secret. The refresh token is kept in VS Code's encrypted SecretStorage.
@@ -47,6 +58,8 @@ Login uses OAuth Authorization Code with PKCE, so there is no client secret. The
 | Spotify: Select Playback Device | none |
 | Spotify: Add Current Track to Playlist | none |
 | Spotify: Create Playlist | none |
+| Spotify: Open Setup Guide | none |
+| Spotify: Copy Login Redirect URI | none |
 | Spotify: Toggle Shuffle / Cycle Repeat Mode | none |
 
 Some desktops already use `Ctrl+Alt+L` to lock the screen. Rebind it under **Keyboard Shortcuts** if it clashes.

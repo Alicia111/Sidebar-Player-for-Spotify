@@ -75,6 +75,7 @@ export interface SearchResultsView {
 
 export type PlayerCommand =
   | 'login'
+  | 'openGettingStarted'
   | 'playPause'
   | 'next'
   | 'previous'
@@ -86,6 +87,7 @@ export type PlayerCommand =
 
 const PLAYER_COMMANDS: readonly PlayerCommand[] = [
   'login',
+  'openGettingStarted',
   'playPause',
   'next',
   'previous',

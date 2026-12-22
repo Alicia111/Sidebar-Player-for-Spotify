@@ -19,6 +19,7 @@ const sampleTrack: Track = {
 describe('parseWebviewMessage', () => {
   it('accepts well-formed messages', () => {
     assert.deepEqual(parseWebviewMessage({ type: 'command', command: 'next' }), { type: 'command', command: 'next' });
+    assert.deepEqual(parseWebviewMessage({ type: 'command', command: 'openGettingStarted' }), { type: 'command', command: 'openGettingStarted' });
     assert.deepEqual(parseWebviewMessage({ type: 'play', uri: 'spotify:album:4aawyAB9vmqN3uQ7FjRGTy' }), {
       type: 'play',
       uri: 'spotify:album:4aawyAB9vmqN3uQ7FjRGTy',

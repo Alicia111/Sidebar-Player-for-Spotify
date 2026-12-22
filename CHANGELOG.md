@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1
+
+- New **Get Started** walkthrough (**Spotify: Open Setup Guide**) that takes you through creating your Spotify app, logging in and playing your first song
+- The Client ID box now has buttons to open the Spotify Developer Dashboard, copy the Redirect URI and open the setup guide
+- New commands: **Spotify: Open Spotify Developer Dashboard** and **Spotify: Copy Login Redirect URI**
+- The sidebar's login screens link to the setup guide
+- Repository, homepage and issue links point at the renamed GitHub repo
+- More Marketplace keywords so the extension is easier to find
+
 ## 0.1.0
 
 First release.

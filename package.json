@@ -1,18 +1,18 @@
 {
   "name": "sidebar-player-for-spotify",
   "displayName": "Sidebar Player for Spotify",
-  "description": "Control Spotify from the VS Code sidebar: playback, search, playlists and likes. Not affiliated with Spotify.",
-  "version": "0.1.0",
+  "description": "Control Spotify from the VS Code sidebar: now playing, search, queue, playlists, likes and synced lyrics. Not affiliated with Spotify.",
+  "version": "0.1.1",
   "publisher": "alicia111",
   "icon": "media/icon.png",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Alicia111/Spotify-for-Vscode.git"
+    "url": "https://github.com/Alicia111/Sidebar-Player-for-Spotify.git"
   },
-  "homepage": "https://github.com/Alicia111/Spotify-for-Vscode#readme",
+  "homepage": "https://github.com/Alicia111/Sidebar-Player-for-Spotify#readme",
   "bugs": {
-    "url": "https://github.com/Alicia111/Spotify-for-Vscode/issues"
+    "url": "https://github.com/Alicia111/Sidebar-Player-for-Spotify/issues"
   },
   "private": true,
   "engines": {
@@ -24,7 +24,16 @@
   "keywords": [
     "spotify",
     "music",
-    "player"
+    "player",
+    "music player",
+    "now playing",
+    "lyrics",
+    "playlist",
+    "queue",
+    "status bar",
+    "spotify connect",
+    "media controls",
+    "focus"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
@@ -65,18 +74,61 @@
     "viewsWelcome": [
       {
         "view": "spotifySidebar.playlists",
-        "contents": "Log in to see your playlists and Liked Songs.\n[Log in to Spotify](command:spotifySidebar.login)",
+        "contents": "Log in to see your playlists and Liked Songs.\n[Log in to Spotify](command:spotifySidebar.login)\nFirst time here? [Open the setup guide](command:spotifySidebar.openGettingStarted)",
         "when": "!spotifySidebar.loggedIn"
       },
       {
         "view": "spotifySidebar.devices",
-        "contents": "Log in to choose which device plays your music.\n[Log in to Spotify](command:spotifySidebar.login)",
+        "contents": "Log in to choose which device plays your music.\n[Log in to Spotify](command:spotifySidebar.login)\nFirst time here? [Open the setup guide](command:spotifySidebar.openGettingStarted)",
         "when": "!spotifySidebar.loggedIn"
       },
       {
         "view": "spotifySidebar.queue",
-        "contents": "Log in to see what's playing next.\n[Log in to Spotify](command:spotifySidebar.login)",
+        "contents": "Log in to see what's playing next.\n[Log in to Spotify](command:spotifySidebar.login)\nFirst time here? [Open the setup guide](command:spotifySidebar.openGettingStarted)",
         "when": "!spotifySidebar.loggedIn"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "spotifySidebar.getStarted",
+        "title": "Get Started with Sidebar Player for Spotify",
+        "description": "Set up your free Spotify app, log in and start controlling playback from the sidebar.",
+        "steps": [
+          {
+            "id": "createApp",
+            "title": "Create your Spotify app",
+            "description": "Spotify asks every user of a Web API app to bring their own Client ID. It is free and takes about two minutes.\n[Open Developer Dashboard](command:spotifySidebar.openDeveloperDashboard)\n[Copy Redirect URI](command:spotifySidebar.copyRedirectUri)",
+            "media": {
+              "markdown": "media/walkthrough/create-app.md"
+            },
+            "completionEvents": [
+              "onCommand:spotifySidebar.openDeveloperDashboard"
+            ]
+          },
+          {
+            "id": "logIn",
+            "title": "Log in to Spotify",
+            "description": "Paste your Client ID, then approve access in the browser tab that opens.\n[Log in to Spotify](command:spotifySidebar.login)",
+            "media": {
+              "markdown": "media/walkthrough/log-in.md"
+            },
+            "completionEvents": [
+              "onContext:spotifySidebar.loggedIn"
+            ]
+          },
+          {
+            "id": "play",
+            "title": "Play something",
+            "description": "Open the sidebar, search for a song and press play. Use the keyboard shortcuts to control music without leaving your code.\n[Open the sidebar](command:spotifySidebar.nowPlaying.focus)\n[Show lyrics](command:spotifySidebar.showLyrics)",
+            "media": {
+              "markdown": "media/walkthrough/play.md"
+            },
+            "completionEvents": [
+              "onCommand:spotifySidebar.nowPlaying.focus",
+              "onCommand:spotifySidebar.showLyrics"
+            ]
+          }
+        ]
       }
     ],
     "commands": [
@@ -91,6 +143,24 @@
         "title": "Log Out",
         "category": "Spotify",
         "icon": "$(sign-out)"
+      },
+      {
+        "command": "spotifySidebar.openGettingStarted",
+        "title": "Open Setup Guide",
+        "category": "Spotify",
+        "icon": "$(book)"
+      },
+      {
+        "command": "spotifySidebar.openDeveloperDashboard",
+        "title": "Open Spotify Developer Dashboard",
+        "category": "Spotify",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "spotifySidebar.copyRedirectUri",
+        "title": "Copy Login Redirect URI",
+        "category": "Spotify",
+        "icon": "$(copy)"
       },
       {
         "command": "spotifySidebar.playPause",

@@ -13,6 +13,15 @@
 - 正在播放的歌、搜尋結果、藝人和專輯都有 **Listen on Spotify** 連結，可以直接在 Spotify 開啟
 - **歌詞**面板會開在編輯器旁邊，歌詞來自 [LRCLIB](https://lrclib.net)。有時間軸的歌詞會標出目前唱到的那一行並跟著捲動，點某一行就會跳到那個時間點。
 
+<!--
+截圖：在你自己的電腦上錄好，存到 media/screenshots/，再把這段註解的開頭和結尾拿掉。
+Marketplace 會從 GitHub 讀 README 的圖片，所以截圖不會打包進 extension（見 .vscodeignore）。
+
+![側邊欄的 Now Playing](media/screenshots/now-playing.png)
+![搜尋並加入佇列](media/screenshots/search.gif)
+![編輯器旁的同步歌詞](media/screenshots/lyrics.gif)
+-->
+
 > **VS Code 本身不會發出聲音。** VS Code 的 webview 沒有 Spotify 需要的 DRM 模組，所以這個 extension 是一個遙控器，用來控制你已經開著的 Spotify（桌面版、網頁版 open.spotify.com、手機、音響……）。
 >
 > 按下播放時如果沒有裝置在線上，extension 會幫你挑一個：優先用目前作用中的裝置，其次是上次用過的，再來是唯一可用的那一台。如果一台都沒有，就會自動找到並開啟 Spotify 桌面版（有設定 `spotifySidebar.desktopCommand` 的話就執行它），等它準備好就在上面播放。
@@ -28,8 +37,10 @@
 
 ## 開始使用
 
+第一次用嗎？執行 **Spotify: Open Setup Guide**（或點側邊欄的 **Open the setup guide**），會有一步一步的設定引導。
+
 1. 點 Activity Bar 上的 Spotify 圖示，再點 **Log in to Spotify**。
-2. 依提示貼上 Client ID，它會存進 `spotifySidebar.clientId` 設定。
+2. 依提示貼上 Client ID。輸入框上方的按鈕可以直接開啟 Developer Dashboard、複製 Redirect URI。Client ID 會存進 `spotifySidebar.clientId` 設定。
 3. 在瀏覽器開啟的分頁中同意授權，然後回到 VS Code。
 
 登入使用 OAuth Authorization Code with PKCE，不需要 client secret。Refresh token 存放在 VS Code 加密的 SecretStorage 裡。
@@ -49,6 +60,8 @@
 | Spotify: Select Playback Device | 無 |
 | Spotify: Add Current Track to Playlist | 無 |
 | Spotify: Create Playlist | 無 |
+| Spotify: Open Setup Guide | 無 |
+| Spotify: Copy Login Redirect URI | 無 |
 | Spotify: Toggle Shuffle / Cycle Repeat Mode | 無 |
 
 有些桌面環境把 `Ctrl+Alt+L` 用來鎖定螢幕，衝突的話可以到 **Keyboard Shortcuts** 改掉。

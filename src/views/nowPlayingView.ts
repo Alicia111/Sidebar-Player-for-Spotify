@@ -130,6 +130,9 @@ export class NowPlayingViewProvider implements vscode.WebviewViewProvider, vscod
     switch (command) {
       case 'login':
         return this.actions.login();
+      case 'openGettingStarted':
+        await vscode.commands.executeCommand('spotifySidebar.openGettingStarted');
+        return;
       case 'playPause':
         return this.actions.playPause();
       case 'next':
